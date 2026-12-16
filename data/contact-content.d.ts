@@ -14,6 +14,7 @@ export const contactContent: {
     email: string;
     phone: string;
     address: string;
+    mapUrl?: string;
     hours: Array<{
       days: string;
       time: string;
@@ -35,5 +36,6 @@ export const contactContent: {
   social: Array<{
     label: string;
     href: string;
+    enabled?: boolean;
   }>;
 };

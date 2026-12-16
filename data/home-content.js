@@ -215,12 +215,14 @@ export const homeContent = {
     email: "contact@e47performance.com",
     phone: "+91 7041997347",
     address:
-      "E47 Performance, near Sun Villas bungalows, Thaltej, Ahmedabad, Gujarat 380059"
+      "E47 Performance, near Sun Villas bungalows, Thaltej, Ahmedabad, Gujarat 380059",
+    mapUrl:
+      "https://www.google.com/maps?q=E47+Performance,+near+Sun+Villas+bungalows,+Thaltej,+Ahmedabad,+Gujarat+380059&ftid=0x395e9d0022988199:0xd0215bfb52f13f81&entry=gps&shh=CAE&lucs=,94297699,94231188,94280568,47071704,100809209,94218641,94282134,100813469,94286869&g_ep=CAISEjI2LjI1LjMuOTMyMTI1MTg3MBgAINeCAypTLDk0Mjk3Njk5LDk0MjMxMTg4LDk0MjgwNTY4LDQ3MDcxNzA0LDEwMDgwOTIwOSw5NDIxODY0MSw5NDI4MjEzNCwxMDA4MTM0NjksOTQyODY4NjlCAklO&skid=e253666f-9ebf-4e56-b956-60cce1da7846&g_st=ic"
   },
   social: [
-    { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "Medium", href: "https://medium.com/" },
-    { label: "YouTube", href: "https://www.youtube.com/" },
-    { label: "Facebook", href: "https://www.youtube.com/" }
+    { label: "Instagram", href: "https://www.instagram.com/e47performance/", enabled: true },
+    { label: "Facebook", href: "https://www.facebook.com/p/E47perfomance-61592524869790/", enabled: true },
+    { label: "YouTube", href: "https://www.youtube.com/", enabled: false },
+    { label: "Medium", href: "https://medium.com/", enabled: false }
   ]
 };

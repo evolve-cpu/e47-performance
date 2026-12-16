@@ -428,7 +428,9 @@ function createEmptyArrayItem(items: EditableValue[]) {
     return "";
   }
 
-  return Object.fromEntries(Object.keys(firstObject).map((key) => [key, ""]));
+  return Object.fromEntries(
+    Object.entries(firstObject).map(([key, value]) => [key, typeof value === "boolean" ? true : ""])
+  );
 }
 
 function updateNestedValue(

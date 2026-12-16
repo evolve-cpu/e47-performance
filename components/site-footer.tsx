@@ -1,7 +1,14 @@
 import { E47Logo } from "@/components/e47-logo";
-import { homeContent } from "@/data/home-content";
+import { homeContent as fallbackHomeContent } from "@/data/home-content";
+import { getCmsContent } from "@/lib/cms";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const homeContent = await getCmsContent("home", fallbackHomeContent);
+  const socialLinks = (homeContent.social ?? []).filter(
+    item => item.enabled !== false && item.href
+  );
+  const mapUrl = homeContent.contact.mapUrl || fallbackHomeContent.contact.mapUrl;
+
   return (
     <footer className="-mt-px bg-site-black pb-[54px] pt-[74px] text-silver max-md:pb-11">
       <div className="site-container grid grid-cols-[1.2fr_0.55fr_1fr] gap-[80px] max-md:grid-cols-1 max-md:gap-10">
@@ -11,10 +18,12 @@ export function SiteFooter() {
             {homeContent.brand.tagline}
           </p>
           <div className="mt-10 flex flex-wrap gap-[24px] max-md:mt-9">
-            {homeContent.social.map(item => (
+            {socialLinks.map(item => (
               <a
                 key={item.label}
                 href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[0.62rem] uppercase tracking-[0.16em] text-silver transition-colors duration-[180ms] hover:text-gold"
               >
                 {item.label}
@@ -54,7 +63,18 @@ export function SiteFooter() {
           >
             {homeContent.contact.phone}
           </a>
-          <p className="m-0 text-[0.82rem]">{homeContent.contact.address}</p>
+          {mapUrl ? (
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="m-0 block text-[0.82rem] text-silver transition-colors hover:text-gold"
+            >
+              {homeContent.contact.address}
+            </a>
+          ) : (
+            <p className="m-0 text-[0.82rem]">{homeContent.contact.address}</p>
+          )}
         </div>
       </div>
 

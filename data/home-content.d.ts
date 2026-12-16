@@ -99,9 +99,11 @@ export const homeContent: {
     email: string;
     phone: string;
     address: string;
+    mapUrl?: string;
   };
   social: Array<{
     label: string;
     href: string;
+    enabled?: boolean;
   }>;
 };

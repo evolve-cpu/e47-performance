@@ -25,9 +25,8 @@ export const siteConfig = {
     { label: "Contact Us", href: "/contact" }
   ],
   social: {
-    instagram: "https://www.instagram.com/",
-    medium: "https://medium.com/",
-    youtube: "https://www.youtube.com/"
+    instagram: "https://www.instagram.com/e47performance/",
+    facebook: "https://www.facebook.com/p/E47perfomance-61592524869790/"
   }
 } as const;
 
